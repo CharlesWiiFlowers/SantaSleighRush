@@ -181,6 +181,7 @@ const STRINGS = {
     unmute: "Unmute",
     noGift: "NO GIFT!",
     ouch: "OUCH!",
+    extraLife: "+1 LIFE",
     switchLang: "🌐 Español",
   },
   es: {
@@ -205,6 +206,7 @@ const STRINGS = {
     unmute: "Activar sonido",
     noGift: "¡SIN REGALO!",
     ouch: "¡AUCH!",
+    extraLife: "+1 VIDA",
     switchLang: "🌐 English",
   },
 };
@@ -652,7 +654,7 @@ function update(dt) {
       sfx.pickup();
       if (pu.type === "cookie" && g.lives < MAX_LIVES) {
         g.lives += 1;
-        floater(g, pu.x, pu.y - 6, "+1 VIDA", "#7CFC9A");
+        floater(g, pu.x, pu.y - 6, t("extraLife"), "#7CFC9A");
       } else {
         g.score += 50;
         floater(g, pu.x, pu.y - 6, "+50");

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Santa Sleigh Rush — minijuego navideño: reparte regalos por las chimeneas a bordo del trineo de Santa." />
+    <meta name="description" content="Santa Sleigh Rush — a pixel-art Christmas minigame: deliver gifts down the chimneys from Santa's sleigh." />
     <meta name="theme-color" content="#0b1a2e" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎅</text></svg>" />
     <title>Santa Sleigh Rush 🎅</title>
@@ -22,38 +22,39 @@
           <span id="combo" class="combo"></span>
         </div>
         <div class="hud-right">
-          <span id="lives" aria-label="Vidas"></span>
-          <button id="btn-mute" class="icon-btn" type="button" aria-label="Silenciar">🔊</button>
-          <button id="btn-pause" class="icon-btn" type="button" aria-label="Pausa">⏸</button>
+          <span id="lives" data-i18n-aria="lives" aria-label="Lives"></span>
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute">🔊</button>
+          <button id="btn-pause" class="icon-btn" type="button" data-i18n-aria="pause" aria-label="Pause">⏸</button>
         </div>
       </div>
 
       <section id="screen-title" class="screen">
+        <button class="lang-btn" id="btn-lang" type="button" lang="es">🌐 Español</button>
         <h1>Santa<br />Sleigh Rush</h1>
-        <p class="lead">¡Santa va tarde! Reparte los regalos por las chimeneas antes de que amanezca.</p>
+        <p class="lead" data-i18n="lead">Santa is running late! Drop the gifts down the chimneys before sunrise.</p>
         <ul class="howto">
-          <li><b>↑ ↓ / W S</b> o mueve el ratón · desliza el dedo: mover el trineo</li>
-          <li><b>Espacio</b> · clic · toque: soltar un regalo 🎁</li>
-          <li>Las casas con <span class="gold">ventanas encendidas y flecha dorada</span> esperan regalo. Si se te pasa una, pierdes una vida.</li>
-          <li>Esquiva pájaros y nubes de tormenta. 🍪 = vida extra · 🍬 = puntos.</li>
+          <li data-i18n-html="howMove"><b>↑ ↓ / W S</b>, move the mouse or swipe: steer the sleigh</li>
+          <li data-i18n-html="howDrop"><b>Space</b> · click · tap: drop a gift 🎁</li>
+          <li data-i18n-html="howHouses">Houses with <span class="gold">lit windows and a gold arrow</span> are waiting for a gift. Miss one and you lose a life.</li>
+          <li data-i18n="howAvoid">Dodge birds and storm clouds. 🍪 = extra life · 🍬 = points.</li>
         </ul>
-        <button class="btn" id="btn-start" type="button">¡A repartir!</button>
-        <p class="best">Récord: <span id="best-title">0</span></p>
-        <a class="back" href="https://charleswiiflowers.github.io/">← Volver al portfolio</a>
+        <button class="btn" id="btn-start" type="button" data-i18n="start">Let's deliver!</button>
+        <p class="best"><span data-i18n="best">Best: </span><span id="best-title">0</span></p>
+        <a class="back" href="https://charleswiiflowers.github.io/" data-i18n="back">← Back to portfolio</a>
       </section>
 
       <section id="screen-pause" class="screen hidden">
-        <h2>Pausa</h2>
-        <button class="btn" id="btn-resume" type="button">Continuar</button>
+        <h2 data-i18n="paused">Paused</h2>
+        <button class="btn" id="btn-resume" type="button" data-i18n="resume">Resume</button>
       </section>
 
       <section id="screen-over" class="screen hidden">
-        <h2>¡Se acabó la noche!</h2>
-        <p class="lead">Regalos entregados: <span id="delivered">0</span></p>
-        <p class="final">Puntos: <span id="final-score">0</span></p>
-        <p class="best" id="new-best">Récord: <span id="best-over">0</span></p>
-        <button class="btn" id="btn-restart" type="button">Otra vez</button>
-        <a class="back" href="https://charleswiiflowers.github.io/">← Volver al portfolio</a>
+        <h2 data-i18n="overTitle">The night is over!</h2>
+        <p class="lead"><span data-i18n="delivered">Gifts delivered: </span><span id="delivered">0</span></p>
+        <p class="final"><span data-i18n="score">Score: </span><span id="final-score">0</span></p>
+        <p class="best" id="new-best"><span>Best: </span><span id="best-over">0</span></p>
+        <button class="btn" id="btn-restart" type="button" data-i18n="restart">Play again</button>
+        <a class="back" href="https://charleswiiflowers.github.io/" data-i18n="back">← Back to portfolio</a>
       </section>
     </main>
     <script src="game.js"></script>

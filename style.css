@@ -129,7 +129,23 @@ canvas {
 .btn:hover { filter: brightness(1.12); }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
 
-.btn:focus-visible, .icon-btn:focus-visible, .back:focus-visible {
+.lang-btn {
+  position: absolute;
+  top: 3%;
+  right: 2.5%;
+  font: inherit;
+  font-size: 0.9em;
+  padding: 0.5em 0.8em;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--snow);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lang-btn:hover { border-color: var(--gold); }
+
+.btn:focus-visible, .icon-btn:focus-visible, .back:focus-visible, .lang-btn:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }

@@ -1,31 +1,35 @@
 # Santa Sleigh Rush 🎅
 
-Minijuego navideño en pixel art: ¡Santa va tarde y tienes que repartir los regalos por las chimeneas!
+A pixel-art Christmas minigame: Santa is running late and you have to drop the gifts down the chimneys!
 
-**Jugar:** https://charleswiiflowers.github.io/SantaSleighRush/
+> [!NOTE]
+> This project was vibe-coded ✨ — built with AI assistance (Devin) as a fun holiday experiment.
+
+**Play:** https://charleswiiflowers.github.io/SantaSleighRush/
 
 ![Santa Sleigh Rush](screenshot.png)
 
-## Cómo se juega
+## How to play
 
-| Acción | Teclado | Ratón | Móvil |
+| Action | Keyboard | Mouse | Mobile |
 | --- | --- | --- | --- |
-| Mover el trineo | ↑ ↓ / W S | mover el ratón | deslizar el dedo |
-| Soltar regalo | Espacio | clic | tocar |
-| Pausa | P / Esc | botón ⏸ | botón ⏸ |
-| Sonido | M | botón 🔊 | botón 🔊 |
+| Steer the sleigh | ↑ ↓ / W S | move the mouse | swipe |
+| Drop a gift | Space | click | tap |
+| Pause | P / Esc | ⏸ button | ⏸ button |
+| Sound | M | 🔊 button | 🔊 button |
 
-- Las casas con **ventanas encendidas y flecha dorada** esperan regalo: si se te pasa una, pierdes una vida.
-- Cada entrega seguida sube el combo (hasta x5).
-- Esquiva pájaros y nubes de tormenta. 🍪 = vida extra, 🍬 = puntos.
-- La velocidad sube con el tiempo. El récord se guarda en tu navegador.
+- Houses with **lit windows and a gold arrow** are waiting for a gift: miss one and you lose a life.
+- Every delivery in a row raises your combo (up to x5).
+- Dodge birds and storm clouds. 🍪 = extra life, 🍬 = points.
+- The speed increases over time. Your high score is saved in your browser.
+- The game is in English by default; use the **🌐 Español** button on the title screen to switch to Spanish (your choice is remembered).
 
-## Desarrollo
+## Development
 
-HTML + CSS + JavaScript sin dependencias ni build: todo se dibuja en un `<canvas>` de 480×270 escalado con píxeles nítidos, y los efectos de sonido se sintetizan con WebAudio.
+Plain HTML + CSS + JavaScript with no dependencies or build step: everything is drawn on a 480×270 `<canvas>` scaled up with crisp pixels, and the sound effects are synthesized with WebAudio.
 
 ```bash
-python3 -m http.server 8000   # luego abre http://localhost:8000
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Se despliega solo en GitHub Pages con `.github/workflows/pages.yml` en cada push a `main`.
+It deploys automatically to GitHub Pages via `.github/workflows/pages.yml` on every push to `main`.

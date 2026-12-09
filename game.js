@@ -158,6 +158,86 @@ const COOKIE = makeSprite(
 let audioCtx = null;
 let muted = load("ssr-muted", "0") === "1";
 
+const STRINGS = {
+  en: {
+    lead: "Santa is running late! Drop the gifts down the chimneys before sunrise.",
+    howMove: "<b>↑ ↓ / W S</b>, move the mouse or swipe: steer the sleigh",
+    howDrop: "<b>Space</b> · click · tap: drop a gift 🎁",
+    howHouses: 'Houses with <span class="gold">lit windows and a gold arrow</span> are waiting for a gift. Miss one and you lose a life.',
+    howAvoid: "Dodge birds and storm clouds. 🍪 = extra life · 🍬 = points.",
+    start: "Let's deliver!",
+    best: "Best: ",
+    newBest: "New record! ",
+    back: "← Back to portfolio",
+    paused: "Paused",
+    resume: "Resume",
+    overTitle: "The night is over!",
+    delivered: "Gifts delivered: ",
+    score: "Score: ",
+    restart: "Play again",
+    lives: "Lives",
+    pause: "Pause",
+    mute: "Mute",
+    unmute: "Unmute",
+    noGift: "NO GIFT!",
+    ouch: "OUCH!",
+    extraLife: "+1 LIFE",
+    switchLang: "🌐 Español",
+  },
+  es: {
+    lead: "¡Santa va tarde! Reparte los regalos por las chimeneas antes de que amanezca.",
+    howMove: "<b>↑ ↓ / W S</b> o mueve el ratón · desliza el dedo: mover el trineo",
+    howDrop: "<b>Espacio</b> · clic · toque: soltar un regalo 🎁",
+    howHouses: 'Las casas con <span class="gold">ventanas encendidas y flecha dorada</span> esperan regalo. Si se te pasa una, pierdes una vida.',
+    howAvoid: "Esquiva pájaros y nubes de tormenta. 🍪 = vida extra · 🍬 = puntos.",
+    start: "¡A repartir!",
+    best: "Récord: ",
+    newBest: "¡Nuevo récord! ",
+    back: "← Volver al portfolio",
+    paused: "Pausa",
+    resume: "Continuar",
+    overTitle: "¡Se acabó la noche!",
+    delivered: "Regalos entregados: ",
+    score: "Puntos: ",
+    restart: "Otra vez",
+    lives: "Vidas",
+    pause: "Pausa",
+    mute: "Silenciar",
+    unmute: "Activar sonido",
+    noGift: "¡SIN REGALO!",
+    ouch: "¡AUCH!",
+    extraLife: "+1 VIDA",
+    switchLang: "🌐 English",
+  },
+};
+
+let lang = load("ssr-lang", "en") === "es" ? "es" : "en";
+let newRecord = false;
+const t = (key) => STRINGS[lang][key];
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  const langBtn = $("btn-lang");
+  langBtn.textContent = t("switchLang");
+  langBtn.lang = lang === "en" ? "es" : "en";
+  ui.newBest.firstChild.textContent = t(newRecord ? "newBest" : "best");
+  updateMuteButton();
+}
+
+function toggleLang() {
+  lang = lang === "en" ? "es" : "en";
+  save("ssr-lang", lang);
+  applyLang();
+}
+
+function updateMuteButton() {
+  ui.mute.textContent = muted ? "🔇" : "🔊";
+  ui.mute.setAttribute("aria-label", t(muted ? "unmute" : "mute"));
+}
+
 function audio() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -338,6 +418,8 @@ function toGameY(clientY) {
 
 window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
+  const buttonFocused = document.activeElement?.tagName === "BUTTON";
+  if (k === " " && mode !== "play" && buttonFocused) return;
   if ([" ", "arrowup", "arrowdown"].includes(k)) e.preventDefault();
   if (e.repeat && k === " ") return;
   if (k === "arrowup" || k === "w" || k === "arrowdown" || k === "s") {
@@ -346,7 +428,7 @@ window.addEventListener("keydown", (e) => {
   }
   if (k === " " || k === "enter") {
     if (mode === "play") dropGift();
-    else if ((mode === "title" || mode === "over") && document.activeElement?.tagName !== "BUTTON") start();
+    else if ((mode === "title" || mode === "over") && !buttonFocused) start();
   }
   if (k === "p" || k === "escape") togglePause();
   if (k === "m") toggleMute();
@@ -374,12 +456,12 @@ ui.mute.addEventListener("click", toggleMute);
 $("btn-start").addEventListener("click", start);
 $("btn-restart").addEventListener("click", start);
 $("btn-resume").addEventListener("click", togglePause);
+$("btn-lang").addEventListener("click", toggleLang);
 
 function toggleMute() {
   muted = !muted;
   save("ssr-muted", muted ? "1" : "0");
-  ui.mute.textContent = muted ? "🔇" : "🔊";
-  ui.mute.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar");
+  updateMuteButton();
 }
 
 function togglePause() {
@@ -421,7 +503,8 @@ function gameOver() {
   ui.delivered.textContent = game.delivered;
   ui.bestOver.textContent = best;
   ui.bestTitle.textContent = best;
-  ui.newBest.firstChild.textContent = record ? "¡Nuevo récord! " : "Récord: ";
+  newRecord = record;
+  ui.newBest.firstChild.textContent = t(record ? "newBest" : "best");
   ui.newBest.classList.toggle("new-record", record);
   ui.over.classList.remove("hidden");
   $("btn-restart").focus();
@@ -486,7 +569,7 @@ function update(dt) {
       h.resolved = true;
       if (h.lit && !h.served) {
         sfx.miss();
-        loseLife(g, c.x + 7, c.y - 8, "¡SIN REGALO!");
+        loseLife(g, c.x + 7, c.y - 8, t("noGift"));
         if (mode !== "play") return;
       }
     }
@@ -550,7 +633,7 @@ function update(dt) {
       g.shake = 0.3;
       sfx.hit();
       burst(g, s.x + 10, s.y, o.type === "bird" ? ["#2b2b3a", "#e8e8f0"] : ["#9aa7b8", "#f5c542"], 14, 70);
-      loseLife(g, s.x, s.y - 14, "¡AUCH!");
+      loseLife(g, s.x, s.y - 14, t("ouch"));
       if (mode !== "play") return;
     }
   }
@@ -571,7 +654,7 @@ function update(dt) {
       sfx.pickup();
       if (pu.type === "cookie" && g.lives < MAX_LIVES) {
         g.lives += 1;
-        floater(g, pu.x, pu.y - 6, "+1 VIDA", "#7CFC9A");
+        floater(g, pu.x, pu.y - 6, t("extraLife"), "#7CFC9A");
       } else {
         g.score += 50;
         floater(g, pu.x, pu.y - 6, "+50");
@@ -958,7 +1041,6 @@ function frame(now) {
 }
 
 ui.bestTitle.textContent = best;
-ui.mute.textContent = muted ? "🔇" : "🔊";
-ui.mute.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar");
+applyLang();
 $("btn-start").focus();
 requestAnimationFrame(frame);

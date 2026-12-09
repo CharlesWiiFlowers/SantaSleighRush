@@ -416,6 +416,8 @@ function toGameY(clientY) {
 
 window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
+  const buttonFocused = document.activeElement?.tagName === "BUTTON";
+  if (k === " " && mode !== "play" && buttonFocused) return;
   if ([" ", "arrowup", "arrowdown"].includes(k)) e.preventDefault();
   if (e.repeat && k === " ") return;
   if (k === "arrowup" || k === "w" || k === "arrowdown" || k === "s") {
@@ -424,7 +426,7 @@ window.addEventListener("keydown", (e) => {
   }
   if (k === " " || k === "enter") {
     if (mode === "play") dropGift();
-    else if ((mode === "title" || mode === "over") && document.activeElement?.tagName !== "BUTTON") start();
+    else if ((mode === "title" || mode === "over") && !buttonFocused) start();
   }
   if (k === "p" || k === "escape") togglePause();
   if (k === "m") toggleMute();
